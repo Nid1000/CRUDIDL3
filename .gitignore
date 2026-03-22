@@ -1,0 +1,13 @@
+.vs/
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/.angular/
+BACKEND/.git_backup/
+FRONTEND/.git_backup/
+*.user
+*.suo
+*.rsuser
+npm-debug.log*
+yarn-error.log*

@@ -1,0 +1,88 @@
+<div class="container py-3">
+  <div class="d-flex flex-wrap gap-2 mb-3">
+    <a class="btn btn-outline-primary" routerLink="/mantenimiento/persona-tipo">Tipos de persona</a>
+    <a class="btn btn-outline-primary" routerLink="/mantenimiento/persona-documento">Tipos de documento</a>
+    <a class="btn btn-outline-primary" routerLink="/mantenimiento/persona-sexo">Tipos de sexo</a>
+    <a class="btn btn-outline-primary" routerLink="/mantenimiento/persona-sangre">Tipos de sangre</a>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <h2 class="h5 mb-3">Filtros de busqueda</h2>
+
+      <form class="row g-3" aria-label="Filtros de busqueda de personas">
+        <div class="col-12 col-md-6">
+          <label for="filtroNombre" class="form-label">Nombre</label>
+          <input id="filtroNombre" type="text" class="form-control" placeholder="Ingrese nombre" />
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label for="filtroApellidoPaterno" class="form-label">Apellido paterno</label>
+          <input id="filtroApellidoPaterno" type="text" class="form-control" placeholder="Ingrese apellido paterno" />
+        </div>
+
+        <div class="col-12 d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-primary">Buscar</button>
+          <button type="button" class="btn btn-outline-secondary">Limpiar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body table-wrapper">
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Nombres</th>
+              <th scope="col">Apellido paterno</th>
+              <th scope="col">Apellido materno</th>
+              <th scope="col">Direccion</th>
+              <th scope="col">Telefono</th>
+              <th scope="col">
+                <button type="button" class="btn btn-primary" (click)="abrirAgregar()">Agregar</button>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (persona of personas(); track persona.id) {
+              <tr>
+                <td>{{ persona.id }}</td>
+                <td>{{ persona.nombres }}</td>
+                <td>{{ persona.apellidoPaterno }}</td>
+                <td>{{ persona.apellidoMaterno }}</td>
+                <td>{{ persona.direccion }}</td>
+                <td>{{ persona.telefono }}</td>
+                <td>
+                  <button type="button" class="btn btn-sm btn-warning me-2" (click)="abrirEditar(persona)">Editar</button>
+                  <button type="button" class="btn btn-sm btn-danger" (click)="eliminarPersona(persona)">Eliminar</button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="7" class="text-center">No hay registros para mostrar.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  @if (mostrarModal) {
+    <div class="modal-backdrop-custom" (click)="cerrarModal()"></div>
+    <div class="modal-custom" role="dialog" aria-modal="true" aria-label="Ventana de edicion de persona">
+      <app-mantenimiento-persona-editar
+        [persona]="personaSeleccionada"
+        [tiposDocumentos]="tiposDocumentos"
+        [tiposPersona]="tiposPersona"
+        [tiposSexo]="tiposSexos"
+        [tiposSangre]="tiposSangre"
+        [modo]="modoEdicion"
+        (cancelado)="cerrarModal()"
+        (guardado)="onGuardado()" />
+    </div>
+  }
+</div>

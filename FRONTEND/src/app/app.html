@@ -1,0 +1,23 @@
+<div class="app-shell">
+  @if (isAuthenticated()) {
+    <header class="app-header">
+      <nav class="app-nav">
+        <a routerLink="/mantenimiento/personas">Personas</a>
+        <a routerLink="/mantenimiento/persona-tipo">Tipos persona</a>
+        <a routerLink="/mantenimiento/persona-documento">Documentos</a>
+        <a routerLink="/mantenimiento/persona-sexo">Sexos</a>
+        <a routerLink="/mantenimiento/persona-sangre">Sangres</a>
+      </nav>
+      <button type="button" class="logout-btn" (click)="logout()">Salir</button>
+    </header>
+  }
+
+  @if (uiFeedbackService.errorMessage(); as errorMessage) {
+    <div class="app-error-banner">
+      <span>{{ errorMessage }}</span>
+      <button type="button" (click)="uiFeedbackService.clearError()">Cerrar</button>
+    </div>
+  }
+
+  <router-outlet />
+</div>

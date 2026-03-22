@@ -1,0 +1,99 @@
+<div class="card border-0">
+  <div class="card-header bg-white">
+    <h3 class="h5 mb-0">{{ modo() === 'editar' ? 'Editar persona' : 'Agregar persona' }}</h3>
+  </div>
+
+  <div class="card-body">
+    <form [formGroup]="form" class="row g-3" (ngSubmit)="onGuardar()">
+      <div class="col-12 col-md-6">
+        <label for="idTipoDocumento" class="form-label">Tipo de documento</label>
+        <select id="idTipoDocumento" class="form-select" formControlName="idTipoDocumento">
+          <option [ngValue]="0">Seleccione</option>
+          @for (tipo of tiposDocumentos() ?? []; track tipo.id) {
+            <option [ngValue]="tipo.id">{{ tipo.descripcion }}</option>
+          }
+        </select>
+        @if (form.controls.idTipoDocumento.touched && form.controls.idTipoDocumento.invalid) {
+          <div class="invalid-feedback d-block">El tipo de documento es obligatorio.</div>
+        }
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="nombres" class="form-label">Nombres</label>
+        <input id="nombres" type="text" class="form-control" formControlName="nombres" />
+        @if (form.controls.nombres.touched && form.controls.nombres.invalid) {
+          <div class="invalid-feedback d-block">El nombre es obligatorio.</div>
+        }
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="idPersonaTipo" class="form-label">Tipo de persona</label>
+        <select id="idPersonaTipo" class="form-select" formControlName="idPersonaTipo">
+          <option [ngValue]="0">Seleccione</option>
+          @for (tipo of tiposPersona() ?? []; track tipo.id) {
+            <option [ngValue]="tipo.id">{{ tipo.descripcion }}</option>
+          }
+        </select>
+        @if (form.controls.idPersonaTipo.touched && form.controls.idPersonaTipo.invalid) {
+          <div class="invalid-feedback d-block">El tipo de persona es obligatorio.</div>
+        }
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="idTipoSexo" class="form-label">Tipo de sexo</label>
+        <select id="idTipoSexo" class="form-select" formControlName="idTipoSexo">
+          <option [ngValue]="0">Seleccione</option>
+          @for (tipo of tiposSexo() ?? []; track tipo.id) {
+            <option [ngValue]="tipo.id">{{ tipo.descripcion }}</option>
+          }
+        </select>
+        @if (form.controls.idTipoSexo.touched && form.controls.idTipoSexo.invalid) {
+          <div class="invalid-feedback d-block">El tipo de sexo es obligatorio.</div>
+        }
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="idTipoSangre" class="form-label">Tipo de sangre</label>
+        <select id="idTipoSangre" class="form-select" formControlName="idTipoSangre">
+          <option [ngValue]="0">Seleccione</option>
+          @for (tipo of tiposSangre() ?? []; track tipo.id) {
+            <option [ngValue]="tipo.id">{{ tipo.descripcion }}</option>
+          }
+        </select>
+        @if (form.controls.idTipoSangre.touched && form.controls.idTipoSangre.invalid) {
+          <div class="invalid-feedback d-block">El tipo de sangre es obligatorio.</div>
+        }
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="apellidoPaterno" class="form-label">Apellido paterno</label>
+        <input id="apellidoPaterno" type="text" class="form-control" formControlName="apellidoPaterno" />
+        @if (form.controls.apellidoPaterno.touched && form.controls.apellidoPaterno.invalid) {
+          <div class="invalid-feedback d-block">El apellido paterno es obligatorio.</div>
+        }
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="apellidoMaterno" class="form-label">Apellido materno</label>
+        <input id="apellidoMaterno" type="text" class="form-control" formControlName="apellidoMaterno" />
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="telefono" class="form-label">Telefono</label>
+        <input id="telefono" type="text" class="form-control" formControlName="telefono" />
+      </div>
+
+      <div class="col-12">
+        <label for="direccion" class="form-label">Direccion</label>
+        <input id="direccion" type="text" class="form-control" formControlName="direccion" />
+      </div>
+
+      <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+        <button type="button" class="btn btn-outline-secondary" (click)="onCancelar()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="cargando">
+          {{ cargando ? 'Guardando...' : 'Guardar' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
