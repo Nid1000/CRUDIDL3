@@ -1,0 +1,67 @@
+Guion
+
+La tarea pedía backend con CRUD, JWT, ErrorMiddleware y registro de errores en base de datos.
+También pedía frontend en Angular con CRUD básico, guard e interceptor.
+Primero revisé la estructura del proyecto para identificar qué ya existía y qué faltaba.
+Encontré que había base parcial, pero faltaban ajustes clave para que todo funcionara de punta a punta.
+Backend
+
+Validé y completé los CRUD de las tablas dependientes:
+Persona
+PersonaTipo
+PersonaTipoDocumento
+PersonaTipoSexo
+PersonaTipoSangre
+Verifiqué la autenticación JWT:
+Auth/Login queda libre
+los demás controladores quedan con [Authorize]
+Implementé el ErrorMiddleware global para capturar excepciones.
+Agregué la tabla api_error_log para guardar:
+endpoint
+punto del error
+mensaje
+stack trace
+body
+fecha
+Agregué un endpoint de prueba:
+/api/persona/forzar-error
+para demostrar que el middleware captura y persiste el error.
+Alineé el script SQL con el modelo real del backend.
+Cambié el nombre de la base a tabla.
+Ajusté la collation para MariaDB/phpMyAdmin:
+utf8mb4_general_ci
+Base de datos
+
+Preparé el script tabla.sql.
+Ese script crea:
+la base tabla
+tablas del CRUD
+tabla api_error_log
+datos semilla de catálogos
+Ajusté la conexión del backend para trabajar con phpMyAdmin local.
+Frontend
+
+Revisé el Angular existente.
+Corregí el formulario de persona para enviar todos los campos que el backend exige.
+Implementé CRUD básico de personas.
+Implementé CRUD básico para catálogos:
+tipo de persona
+tipo de documento
+tipo de sexo
+tipo de sangre
+Implementé el guard para proteger rutas si no hay token.
+Implementé el interceptor para:
+enviar el token automáticamente
+manejar errores
+redirigir al login si falla autenticación
+Dejé navegación básica y mensajes globales de error.
+Pruebas
+
+Compilé frontend con npm run build.
+Compilé backend con dotnet build.
+Levanté backend y confirmé:
+https://localhost:7000
+http://localhost:5132
+Probé el login con:
+usuario: admin
+contraseña: 123456
