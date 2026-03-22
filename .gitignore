@@ -11,3 +11,5 @@ FRONTEND/.git_backup/
 *.rsuser
 npm-debug.log*
 yarn-error.log*
+*.log
+*.err.log
